@@ -1,0 +1,27 @@
+# Private notes: never commit
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+private/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node and browser testing
+node_modules/
+.playwright-mcp/
+
+# Logs and system files
+*.log
+Thumbs.db
+desktop.ini

@@ -28,13 +28,13 @@ def ratio(top, bottom):
     return f"{top / bottom:.0%} ({top} of {bottom})" if bottom else "n/a (0 of 0)"
 
 
-def measure(rows):
+def measure(rows, today=TODAY):
     runs = []
     for row in rows:
         timings = []
         for _ in range(RUNS):
             start = time.perf_counter()
-            result = triage(row["id"], row["input"], TODAY)
+            result = triage(row["id"], row["input"], today)
             timings.append((time.perf_counter() - start) * 1000)
         runs.append((row, result, statistics.median(timings)))
     return runs

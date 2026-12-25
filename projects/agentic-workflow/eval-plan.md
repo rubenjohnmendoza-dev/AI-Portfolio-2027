@@ -2,41 +2,40 @@
 
 ## Question
 
-Does the workflow do [TBD task] accurately enough, and faster than doing it by hand?
-
-## Baseline
-
-Time and check the manual process before building anything.
-
-- Number of tasks timed: [TBD]
-- Median time per task: [TBD]
-- Error rate: [TBD]
+Does the workflow sort invented job posts into shortlist, review and reject the way the written label rules say it should?
 
 ## Dataset
 
-- File: `data/sample_dataset.jsonl`, one JSON object per line
-- Fields: `id`, `input`, `expected`, `tags`
-- Current content: one made-up placeholder row. Replace it before running any eval.
-- Use invented or fully anonymized data. Never use employer or client data without permission.
-- Include normal cases, edge cases, and cases the workflow should hand to a person.
+- File: `data/eval_posts.jsonl`, one JSON object per line, with `id`, `split`, `input`, `expected` and `tags`
+- 24 invented posts: 12 `dev` and 12 `test`, each with 4 good, 4 borderline and 4 poor fits
+- Evals run as if today is 4 January 2027, so deadlines always give the same answer.
 
-## Metrics
+`dev` posts can be used to improve the workflow. `test` posts are run only after the code is finished, and the code isn't changed to fit them.
 
-| Metric | How measured | Pass threshold | Result |
-|---|---|---|---|
-| Task success rate | Matches `expected` | [TBD] | [TBD] |
-| Correct hand-off to a person | Tagged cases handed off | [TBD] | [TBD] |
-| Median time per task | Run logs | [TBD] | [TBD] |
-| Cost per task | API usage | [TBD] | [TBD] |
+## Label rules
+
+| Label | Expected decision | Rule |
+|---|---|---|
+| Good fit | `shortlist` | Fully remote with no location limit, the main work is building AI, automation or MCP systems, asks for 5 years or less, and is still open |
+| Borderline | `review` | The work fits at least partly, but a person must decide. Examples: remote status not stated, limited to some countries, more than 5 years asked for, or a related role that isn't mainly building |
+| Poor fit | `reject` | Not fully remote, closed, or the main work is unrelated |
+
+## Metrics and pass thresholds
+
+These were set before the first run.
+
+| Metric | Meaning | Pass threshold on `test` |
+|---|---|---|
+| Decision accuracy | Decisions that match the label | At least 80% |
+| Shortlist precision | Shortlisted jobs that are good fits | At least 90% |
+| Shortlist recall | Good fits that were shortlisted | At least 80% |
+| Serious misses | Good fits rejected, or poor fits shortlisted | 0 |
+| Runtime | Measured time for each post | No threshold |
+
+Time saved is always an estimate from text length. No human is timed.
 
 ## Process
 
-1. Set the pass thresholds before the first run.
-2. Run every case and save the raw output in the workspace's `evals/` folder.
-3. Record the model, prompt version, dataset version and date.
-4. Review every failure and group them by cause.
-5. Change one thing at a time, then rerun the full set.
-
-## Results
-
-[TBD]
+1. Write the posts, labels, criteria and thresholds. Commit them before the workflow code.
+2. Build and improve the workflow using `dev` only.
+3. Run `test` and report the result, including every wrong decision.

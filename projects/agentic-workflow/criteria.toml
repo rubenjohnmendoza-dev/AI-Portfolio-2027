@@ -1,0 +1,31 @@
+# What makes a job a good fit. Every score comes from this file.
+# Pay is shown in the shortlist but never scored.
+
+[thresholds]
+shortlist = 70 # This score or more, with nothing to check: shortlist.
+review = 45    # This score or more: a person decides. Below this: reject.
+
+[limits]
+max_years_experience = 5 # Asking for more sends the job to a person.
+
+[points]
+remote = 30
+role = 30
+skill = 10     # For each matching skill group...
+max_skills = 40 # ...up to this many points.
+
+[role]
+# The title needs a subject and a building word for full points. A subject alone gets half.
+subjects = ["ai", "automation", "mcp", "agentic", "agent", "agents", "llm", "workflow", "forward-deployed", "forward deployed", "prompt"]
+builders = ["engineer", "developer", "builder", "architect"]
+
+[skills]
+# Each group counts once, however often it is mentioned.
+"MCP" = ["mcp", "model context protocol"]
+"AI agents" = ["agentic", "ai agent", "ai agents", "llm agents", "langgraph", "multi-agent"]
+"LLMs" = ["llm", "llms", "claude", "openai", "prompt engineering", "rag", "langchain"]
+"Workflow automation" = ["n8n", "zapier", "power automate", "workflow automation"]
+"Evals and observability" = ["evals", "evaluation suite", "observability"]
+"Python" = ["python"]
+"JavaScript" = ["node.js", "typescript", "javascript"]
+"APIs" = ["api", "apis", "webhooks"]

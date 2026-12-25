@@ -26,9 +26,10 @@ See a [sample shortlist](results/sample-shortlist.md).
 - Python 3.13, managed with uv
 - pydantic, and pytest for tests
 
-## Live demo or Loom link
+## Demo
 
-[TBD]
+- [CLI demo with real output](../../demos/cli-demo-output.md#project-2-job-triage--shortlist)
+- Loom video: optional, may be added later
 
 ### 60-second demo plan
 

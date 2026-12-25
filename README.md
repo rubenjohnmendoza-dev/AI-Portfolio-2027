@@ -6,8 +6,8 @@ MCP servers, agentic workflows and automation case studies.
 
 | # | Project | Status | Business impact | Demo |
 |---|---|---|---|---|
-| 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [TBD] |
-| 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Working locally, met 3 of 4 quality targets | Estimated 54% less time | [TBD] |
+| 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [CLI demo](demos/cli-demo-output.md#project-1-job-post-tracker) |
+| 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Working locally, met 3 of 4 quality targets | Estimated 54% less time | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
 | 3 | Forward-deployed case study based on my BPO automation work | Planned | [TBD] | [TBD] |
 
 ### Project 1: Custom MCP Server for a real workflow
@@ -38,8 +38,8 @@ MCP servers, agentic workflows and automation case studies.
 
 ## Demos
 
-- [Loom recording guide](demos/loom-recording-guide.md) and [Project 1 demo script](demos/project-1-demo-script.md)
-- Recordings: [TBD]
+- [CLI demo](demos/cli-demo-output.md): exact commands and real output for both projects
+- Loom videos: optional, may be added later. See the [recording guide](demos/loom-recording-guide.md) and [Project 1 demo script](demos/project-1-demo-script.md).
 
 ## Contact
 

@@ -1,4 +1,4 @@
-"""Placeholder test: calls the hello tool through an in-memory MCP client."""
+"""Smoke test: calls the hello tool through an in-memory MCP client."""
 
 import pytest
 from mcp import Client

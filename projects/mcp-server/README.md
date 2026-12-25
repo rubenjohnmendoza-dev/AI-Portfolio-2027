@@ -31,7 +31,6 @@ An empty field means the post didn't clearly state it. The tool doesn't guess.
 ## Demo
 
 - [CLI demo with real output](../../demos/cli-demo-output.md#project-1-job-post-tracker)
-- Loom video: optional, may be added later
 
 ### 60-second demo plan
 

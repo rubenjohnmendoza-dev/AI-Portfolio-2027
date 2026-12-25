@@ -29,7 +29,6 @@ See a [sample shortlist](results/sample-shortlist.md).
 ## Demo
 
 - [CLI demo with real output](../../demos/cli-demo-output.md#project-2-job-triage--shortlist)
-- Loom video: optional, may be added later
 
 ### 60-second demo plan
 

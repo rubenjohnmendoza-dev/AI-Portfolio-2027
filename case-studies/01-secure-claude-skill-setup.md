@@ -1,6 +1,6 @@
 # Case study: Setting up Claude skills and MCP servers safely on Windows
 
-Status: draft | Date: 25 December 2026
+Date: 25 December 2026
 
 I directed this setup and approved each install. Claude Code ran the commands and read the third-party files, and I decided what to install from its reports.
 
@@ -55,8 +55,8 @@ I used Python 3.13 for the project as a precaution, because some packages may no
 | Third-party repositories scanned | 2 (1 installed, 1 turned down) |
 | MCP servers that answered a direct test | 4 of 4 |
 | Tests passing in the starter project | 1 of 1 |
-| Total setup time | [TBD] |
-| Time to review one skill, by hand / with tools | [TBD] / [TBD] |
+
+I didn't time the setup or the skill review, so this case study makes no claim about time saved.
 
 ## Lessons learned
 
@@ -69,6 +69,3 @@ I used Python 3.13 for the project as a precaution, because some packages may no
 
 - Installed skill: [Hamido212/repo-check at 6ca622a](https://github.com/Hamido212/repo-check/tree/6ca622adea55f8e02c90a8e3f7b0e7ceba7d2065)
 - Scanner: [agentic-skills-manager](https://pypi.org/project/agentic-skills-manager/)
-- Code: [TBD]
-- Demo: [TBD]
-- Postmortem: [TBD]

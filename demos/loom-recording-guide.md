@@ -55,4 +55,4 @@ Don't run the benchmark or eval scripts just before recording. They overwrite th
 ## After recording
 
 1. Watch each video once. Check for names, paths, emails and notifications.
-2. Send Claude the two Loom links to replace the placeholders.
+2. Add the two video links to the project READMEs.

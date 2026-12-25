@@ -1,0 +1,6 @@
+{
+  "name": "cache-timer-row",
+  "version": "0.2.0",
+  "description": "Prompt cache countdown above the prompt, with Off / 2 hours / 5 hours keep-warm buttons",
+  "author": { "name": "Ruben John Mendoza" }
+}

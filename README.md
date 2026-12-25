@@ -8,6 +8,7 @@ MCP servers, agentic workflows and automation case studies.
 |---|---|---|---|---|
 | 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [CLI demo](demos/cli-demo-output.md#project-1-job-post-tracker) |
 | 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Agent measured on 28 real posts: 86% right, against 61% for fixed rules | Estimated 54% less time with the rules, on familiar wording. Not yet estimated for the agent | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
+| 3 | [Cache Timer Row, a Claude Code mod](projects/cache-timer-row/README.md) | Working locally; a real keep-warm ping is not yet measured | [TBD] | [Script](demos/project-3-demo-script.md) |
 
 ### Project 1: Custom MCP Server for a real workflow
 
@@ -33,6 +34,14 @@ MCP servers, agentic workflows and automation case studies.
 - **Speed and cost on real posts:** 1.44 s median per post, and an estimated $0.033 per 100 posts
 - **Limits:** the real posts were labelled in this repository with a [documented rubric](evals/datasets/public-job-posts/README.md), not by an external panel. Always answering "review" would score 61% on them.
 - Estimated time for 42 invented posts with the rules, before / after: 24.8 min / 11.4 min (54% saved). This is modeled from text length, not measured with a stopwatch.
+
+### Project 3: Cache Timer Row, a Claude Code mod
+
+- Problem it targets: after a break of over an hour, the next message has to cache the whole conversation again
+- What it does: shows a countdown to cache expiry above the prompt, with buttons to keep the cache warm for 2 or 5 hours
+- **Safe by design:** off by default, never writes in the chat, and never pings an expired cache. 20 tests pass.
+- Tokens and time saved, before / after: [TBD]
+- What went wrong: the [postmortem](projects/cache-timer-row/POSTMORTEM.md) covers a layout conflict that turned out not to exist
 
 ## Case studies
 

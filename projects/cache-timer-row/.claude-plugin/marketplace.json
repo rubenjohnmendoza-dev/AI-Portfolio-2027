@@ -1,0 +1,12 @@
+{
+  "name": "cache-timer-row",
+  "description": "Local marketplace for the cache-timer-row mod",
+  "owner": { "name": "Ruben John Mendoza" },
+  "plugins": [
+    {
+      "name": "cache-timer-row",
+      "source": "./",
+      "description": "Prompt cache countdown above the prompt, with Off / 2 hours / 5 hours keep-warm buttons"
+    }
+  ]
+}

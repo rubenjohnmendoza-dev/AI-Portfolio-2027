@@ -113,3 +113,15 @@ The current workflow is deterministic and rule-based. It never calls an AI model
 4. **Limits:** a maximum number of steps, a cost cap, and no access to links, files or messages. Post text stays untrusted.
 5. **Logs** of each step, model, prompt version, cost and latency.
 6. **A fair comparison** with these rules on a new test set, ideally with posts and labels from someone else. The model stays only if it beats the rules.
+
+## Round 3: rules against the Claude agent
+
+Written before any agent code.
+
+- **Posts:** `data/agent_eval_posts.jsonl`, 24 new invented posts: 8 good, 8 borderline and 8 poor fits. The label rules and thresholds above still apply.
+- **More label detail:** a time zone limit, unclear travel or conflicting remote details are borderline. Remote work that later requires relocation is a poor fit.
+- **Comparison:** the fixed rules and the agent run on the same posts. The rules aren't changed for this round.
+- **Deliberately hard:** many posts use wording the rules weren't written for, so the rules may score lower here than in round 2.
+- **Reported:** accuracy, precision, recall, serious misses, latency, cost, and how often the agent fell back to the rules. A fallback is counted separately and is never credited to the agent.
+- **Mock runs don't count.** They test the code path only and never produce a score for Claude.
+- **Decision rule:** the agent replaces the rules as the recommended mode only if it beats them on accuracy with 0 serious misses.

@@ -35,7 +35,7 @@ I started with setup instructions for a skill called `gitseff/repo-check`. Git w
 | Playwright MCP | Runs locally, for browser testing |
 | Fetch MCP | Runs locally through `uvx` on Python 3.13 |
 | GitHub MCP | GitHub's hosted server, connected in read-only mode |
-| My MCP server | Python 3.13 managed by `uv`, official MCP Python SDK v2, one `hello` tool |
+| My MCP server | Python 3.13 managed by `uv`, official MCP Python SDK v2, one `hello` tool during this setup. A job post tool was [added later](../projects/mcp-server/README.md) |
 
 I used Python 3.13 for the project as a precaution, because some packages may not support 3.14 yet. I did not hit a 3.14 package failure myself.
 
@@ -63,7 +63,7 @@ I used Python 3.13 for the project as a precaution, because some packages may no
 - **A missing tool and a missing repository are separate problems.** Fixing the first didn't fix the second.
 - **An exit code needs context.** The scanner crashed on Windows while deleting its own temporary Git files and returned code 1, the same code it uses for "unsafe". Scanning a local copy gave a real result.
 - **A scan supports a decision but doesn't make it.** A pass is not proof of safety, and a fail can come from harmless test samples.
-- **A passing test can miss the real environment.** All four servers passed a direct test, but Fetch didn't connect when Claude first opened the workspace. The app had started before `uv` was installed, so it couldn't find `uvx`. The config was correct. Result after restarting the app: [TBD].
+- **A passing test can miss the real environment.** All four servers passed a direct test, but Fetch didn't connect when Claude first opened the workspace. The app had started before `uv` was installed, so it couldn't find `uvx`. The config was correct. After I restarted the app, Fetch connected and successfully loaded a test page.
 
 ## Links
 

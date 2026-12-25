@@ -4,6 +4,9 @@ CLAUDE.local.md
 .claude/
 private/
 
+# Local MCP config with PC-specific paths. Share .mcp.json.example instead.
+.mcp.json
+
 # Secrets
 .env
 .env.*

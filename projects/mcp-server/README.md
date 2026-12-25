@@ -75,7 +75,7 @@ The server talks over stdin/stdout, so it looks idle until an MCP client connect
 
 ### Use it in Claude
 
-The workspace `.mcp.json` lists this server as `job-post-tracker`. The folder path in it is specific to my PC, so change it to yours. Restart Claude, approve the server if asked, then paste a job post and ask Claude to extract it with `extract_job_post`.
+In the repository root, copy `.mcp.json.example` to `.mcp.json` and replace both `C:\\Users\\YOUR_USER\\AI-Portfolio-2027` paths with your own folder. Git ignores `.mcp.json`, so your path stays private. The server is listed as `job-post-tracker`. Restart Claude, approve the server if asked, then paste a job post and ask Claude to extract it with `extract_job_post`.
 
 ### Try it without an MCP client
 

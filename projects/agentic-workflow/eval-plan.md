@@ -105,7 +105,7 @@ Precision missed its threshold because of one post, `v12`. Fixing it and rerunni
 
 ## Version 2: what a true agentic layer would need
 
-The current workflow is deterministic and rule-based. It never calls an AI model. A version 2 would need:
+This was the plan before the Claude agent was built:
 
 1. **A model for unclear posts only.** Clear posts stay with the rules, so cost stays low.
 2. **Tools the model can choose between,** such as extracting fields, checking a rule or asking a person.
@@ -125,3 +125,29 @@ Written before any agent code.
 - **Reported:** accuracy, precision, recall, serious misses, latency, cost, and how often the agent fell back to the rules. A fallback is counted separately and is never credited to the agent.
 - **Mock runs don't count.** They test the code path only and never produce a score for Claude.
 - **Decision rule:** the agent replaces the rules as the recommended mode only if it beats them on accuracy with 0 serious misses.
+
+### Round 3 results so far
+
+Run on 25 December 2026. Full output: [results/agent-eval-results.md](results/agent-eval-results.md).
+
+| Metric | Target | Fixed rules | Claude agent |
+|---|---|---|---|
+| Decision accuracy | At least 80% | 33% (8 of 24) | Not measured |
+| Shortlist precision | At least 90% | 29% (2 of 7) | Not measured |
+| Shortlist recall | At least 80% | 25% (2 of 8) | Not measured |
+| Serious misses | 0 | 5 | Not measured |
+
+- **The rules missed every target.** They weren't changed for this round, and they won't be tuned to these posts.
+- **The agent hasn't been run against Claude,** because no API key was available. Its code is covered by offline tests only.
+- **No recommendation yet.** The decision rule above needs a real agent run.
+
+How the agent compares with the version 2 plan:
+
+| Planned | Built |
+|---|---|
+| A model for unclear posts only | Changed: Claude reads every post, because the rules are often wrong when they look certain |
+| Tools the model can choose between | Yes: three tools |
+| Structured output with evidence, checked by code | Yes |
+| Limits on steps, cost and access | Yes: 6 requests per post, a cost limit per batch, and tools that can't change or send anything |
+| Logs of each step, model, prompt version, cost and latency | Partly: tools used, latency and estimated cost. Prompt versions are tracked only in Git |
+| A fair comparison on new posts | Ready, waiting for a key. The posts were still written by the same author |

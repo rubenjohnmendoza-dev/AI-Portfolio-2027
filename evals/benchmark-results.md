@@ -130,6 +130,7 @@ A separate eval, on 18 new invented posts. The full report is in [eval-results.m
 | Serious misses | 0 | 0 |
 | Average runtime per post | None | 0.34 ms |
 
-- It is a deterministic, rule-based workflow, not an agent that calls an AI model.
+- These results are for the fixed rules, which call no AI model.
+- **On 24 harder posts, the same rules scored only 33%.** A Claude agent has been added, but its accuracy hasn't been measured yet. See the [round 3 report](../projects/agentic-workflow/results/agent-eval-results.md).
 - The estimated 54% time saved is modeled from text length, not timed with a stopwatch.
 - What a true agentic version would need: [eval plan](../projects/agentic-workflow/eval-plan.md#version-2-what-a-true-agentic-layer-would-need).

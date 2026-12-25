@@ -63,7 +63,7 @@ Kubernetes is left out because it was only nice to have.
 
 ## Project 2: Job Triage & Shortlist
 
-Sorts a batch of posts into shortlist, review and reject, with reasons. It uses fixed rules and calls no AI model.
+Sorts a batch of posts into shortlist, review and reject, with reasons. This demo uses the fixed rules, which call no AI model.
 
 **Input:** [42 invented posts](../projects/agentic-workflow/data/eval_posts.jsonl)
 
@@ -111,7 +111,7 @@ uv run --frozen --directory projects/agentic-workflow python src/triage.py data/
 
 The [full output](../projects/agentic-workflow/results/sample-shortlist.md) has all 42 posts.
 
-**Measured on 18 new invented posts:** 89% of decisions right and 100% shortlist recall. Shortlist precision was 86%, below the 90% target. See the [eval plan](../projects/agentic-workflow/eval-plan.md).
+**Measured on 18 new invented posts:** 89% of decisions right and 100% shortlist recall. Shortlist precision was 86%, below the 90% target. On 24 harder posts, accuracy fell to 33%. A Claude agent has been added but not measured yet. See the [eval plan](../projects/agentic-workflow/eval-plan.md).
 
 ## Tests
 
@@ -129,8 +129,8 @@ uv run --frozen --directory projects/agentic-workflow pytest -q
 ```
 
 ```text
-.................................                                        [100%]
-33 passed in 0.25s
+......................................................................   [100%]
+70 passed in 3.31s
 ```
 
 Time saved is left out here because it is a modeled estimate, not something these commands measure.

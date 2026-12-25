@@ -1,6 +1,6 @@
 # Agentic Job Triage & Shortlist
 
-Status: first version working locally. It met three of its four quality targets on new posts and missed shortlist precision, so check its decisions.
+Status: the fixed rules work, but only on familiar wording. A Claude agent is built and tested offline, but **its accuracy hasn't been measured yet**. Check every decision.
 
 ## What it does
 
@@ -14,16 +14,26 @@ See a [sample shortlist](results/sample-shortlist.md).
 
 ## How it works
 
-1. **Extract** the role, company, pay, skills, deadline and link with [Project 1's extractor](../mcp-server/README.md). Tables are converted first.
-2. **Recover** missing details from chatty posts, only when something is missing.
-3. **Score** the post out of 100 against [criteria.toml](criteria.toml): remote (30), job title (30) and skills (up to 40).
-4. **Decide**, and hand unclear posts to a person.
+There are two ways to run it, and both use the same written label rules.
 
-**This is a deterministic, rule-based workflow, not an agent that calls an AI model.** It chooses between steps and hands off to a person, but every step is a fixed rule. That makes it free to run and repeatable, but weak on unusual wording. The [eval plan](eval-plan.md#version-2-what-a-true-agentic-layer-would-need) lists what a true agentic version would need.
+### Claude agent
+
+`src/agent.py` calls the Claude API (`claude-opus-5-6`). For each post, Claude:
+
+1. **Chooses tools:** `check_rules` for a second opinion from the fixed rules, and `days_until` for deadlines.
+2. **Records a decision** with its facts, a reason and quotes from the post.
+3. **Fixes its mistakes:** code rejects a decision if a quote isn't in the post, a deadline has passed, or the facts don't lead to that decision. Claude then tries again.
+
+**The fixed rules are the fallback.** They take over if there is no API key, the API fails, Claude declines, it takes more than 6 requests, or the batch reaches its cost limit ($2 by default). Every fallback is reported.
+
+### Fixed rules
+
+`src/triage.py` calls no AI model. It extracts the fields with [Project 1's extractor](../mcp-server/README.md), recovers missing details, scores the post against [criteria.toml](criteria.toml) and decides. It is free and takes under a millisecond, but it fails on wording it wasn't written for.
 
 ## Stack
 
 - Python 3.13, managed with uv
+- Anthropic Python SDK: tool use, strict schemas and refusal fallbacks
 - pydantic, and pytest for tests
 
 ## Demo
@@ -42,7 +52,7 @@ Most of the time spent on a batch of job posts goes on reading ones that don't f
 
 ## Business impact
 
-**Time saved is estimated from text length. No human was timed.**
+**Time saved is estimated from text length. No human was timed.** It covers the fixed rules on the 42 posts from rounds 1 and 2. On harder posts they make many more mistakes, so the real saving would be smaller.
 
 | Metric | Before | After | Type |
 |---|---|---|---|
@@ -56,36 +66,53 @@ Most of the time spent on a batch of job posts goes on reading ones that don't f
 From this folder:
 
 1. Install: `uv sync`
-2. Test: `uv run pytest`
-3. Triage the sample batch: `uv run python src/triage.py data/eval_posts.jsonl --today 2027-01-04`
+2. Test: `uv run pytest` (no key or network needed)
+3. Try the agent without a key: `uv run python src/agent.py data/agent_eval_posts.jsonl --today 2027-01-04 --mock`
 
-For your own batch, use a JSON Lines file with an `id` and `input` (the post text) on each line, and leave out `--today`. Add `--out shortlist.md` to save the result. Don't commit real job posts.
+Mock mode uses a stand-in for Claude that copies the fixed rules. It shows that the code runs, not how good Claude is.
+
+### Use Claude
+
+1. Create an API key at https://platform.claude.com. API use is billed separately from a Claude subscription.
+2. Set it as the `ANTHROPIC_API_KEY` environment variable. Never put it in a file in this repository. An `ant auth login` sign-in ([ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)) also works.
+3. Run the same command without `--mock`. Change the cost limit with `--max-cost 0.50`. The limit is checked between posts, so one post can go slightly over.
+
+Use `--rules` to run only the fixed rules. For your own batch, use a JSON Lines file with an `id` and `input` (the post text) on each line, and leave out `--today`. Add `--out shortlist.md` to save the result. Don't commit real job posts.
 
 ## Evals
 
-Run `uv run python src/run_evals.py`. It rewrites the files in `results/`.
+| Command | What it does |
+|---|---|
+| `uv run python src/run_agent_evals.py` | Compares the rules and Claude on 24 unseen posts |
+| `uv run python src/run_agent_evals.py --mock` | Checks the code path and saves nothing |
+| `uv run python src/run_evals.py` | Repeats round 2 for the fixed rules |
 
-| Metric | Target | Round 1 (12 posts) | Round 2 (18 new posts) |
-|---|---|---|---|
-| Decision accuracy | At least 80% | 75% (9 of 12) | 89% (16 of 18) |
-| Shortlist precision | At least 90% | 75% (3 of 4) | **86% (6 of 7), missed** |
-| Shortlist recall | At least 80% | 75% (3 of 4) | 100% (6 of 6) |
-| Serious misses (good fits rejected, or poor fits shortlisted) | 0 | 0 | 0 |
-| Average runtime per post | None | 0.33 ms | 0.34 ms |
+| Metric | Target | Rules, round 2 (18 posts) | Rules, round 3 (24 harder posts) | Claude agent, round 3 |
+|---|---|---|---|---|
+| Decision accuracy | At least 80% | 89% (16 of 18) | **33% (8 of 24)** | Not measured |
+| Shortlist precision | At least 90% | 86% (6 of 7), missed | **29% (2 of 7)** | Not measured |
+| Shortlist recall | At least 80% | 100% (6 of 6) | **25% (2 of 8)** | Not measured |
+| Serious misses (good fits rejected, or poor fits shortlisted) | 0 | 0 | **5** | Not measured |
+| Latency per post | None | 0.34 ms average | 0.37 ms median | Not measured |
 
-In each round, the labelled posts were committed before the rules were written or changed, and the test set was run once. See the [eval plan](eval-plan.md) for the label rules, each wrong decision and the limits of this test.
+Always giving the same answer would also score 33% in round 3. The posts were written to be hard for keyword rules, so this shows where the rules stop working, not how they do on typical posts.
+
+In every round, the labelled posts were committed before the code they test. See the [round 3 report](results/agent-eval-results.md), the [round 2 report](results/eval-results.md) and the [eval plan](eval-plan.md).
 
 ## Safety
 
 - All posts, companies and pay figures are invented.
 - Pay is shown but never scored, and no personal pay target is stored.
-- Links are never opened, and nothing is sent anywhere.
-- Text inside a post is treated as data. One test post tells AI tools to give it a score of 100, and it scored 0.
+- Links in posts are never opened. The agent's tools can only read the post and count days.
+- The fixed rules and mock mode send nothing anywhere. Claude mode sends the post text to the Claude API.
+- No key is stored in the code, and an invalid key is reported without being shown.
+- Text inside a post is treated as data. Two eval posts contain instructions aimed at AI tools. The fixed rules ignored both, and Claude hasn't been tested on them yet.
 
 ## Known limits
 
-- It misses some on-site wording, such as "at our factory every working day".
-- A building word in the title can mislead it. It shortlisted "Technical Writer, AI Developer Tools".
+- The Claude agent's accuracy, latency and cost are unknown until it is run with a key.
+- The fixed rules miss unfamiliar wording for remote work, location limits, closed posts and job titles.
+- A building word in the title can mislead the rules. They shortlisted "Technical Writer, AI Developer Tools".
 - Accuracy on real job posts has not been measured.
 
 ## What broke or what I learned
@@ -96,3 +123,5 @@ Short postmortem:
 - **100% on `dev` meant little.** In round 1, accuracy fell to 75% on posts the workflow wasn't built with.
 - **Fixes needed new posts.** I fixed the three causes from round 1, then tested on 18 new posts instead of rerunning the old ones.
 - **I kept the missed target.** One wrong shortlist took precision to 86%, below 90%. It is documented, not patched.
+- **A good score didn't mean the rules were general.** They fell from 89% to 33% on harder posts. That is the best case for testing a model.
+- **The SDK has two different "no credentials" errors.** A test found the second one before it could crash a run.

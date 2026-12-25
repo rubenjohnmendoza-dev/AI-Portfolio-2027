@@ -7,7 +7,7 @@ MCP servers, agentic workflows and automation case studies.
 | # | Project | Status | Business impact | Demo |
 |---|---|---|---|---|
 | 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [CLI demo](demos/cli-demo-output.md#project-1-job-post-tracker) |
-| 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Working locally, met 3 of 4 quality targets | Estimated 54% less time | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
+| 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Claude agent built, not yet measured. Fixed rules work only on familiar wording | Estimated 54% less time with the rules, on familiar wording | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
 
 ### Project 1: Custom MCP Server for a real workflow
 
@@ -20,9 +20,12 @@ MCP servers, agentic workflows and automation case studies.
 ### Project 2: Agentic job triage and shortlist with evals
 
 - Workflow it automates: sorting job posts into shortlist, review and reject, with a reason for each
-- Eval results on 18 new invented posts: 89% decision accuracy (target 80%), 86% shortlist precision (target 90%, missed), 100% recall (target 80%), and no good fits rejected or poor fits shortlisted
-- Runtime: 0.34 ms per post on average. It is a deterministic, rule-based workflow and calls no AI model.
-- Estimated time for 42 posts, before / after: 24.8 min / 11.4 min (54% saved). This is modeled from text length, not measured with a stopwatch.
+- Two ways to run it: a Claude agent with tools and checked decisions, and fixed rules as the fallback. A mock mode runs the agent without an API key.
+- Claude agent: 37 offline tests pass, but its accuracy, latency and cost **haven't been measured yet**
+- Fixed rules on 18 new invented posts: 89% decision accuracy (target 80%), 86% shortlist precision (target 90%, missed), 100% recall (target 80%), and no good fits rejected or poor fits shortlisted
+- Fixed rules on 24 harder posts: **33% decision accuracy**, no better than always giving the same answer, with 5 serious misses. This shows why a model is worth testing.
+- Runtime of the fixed rules: 0.34 ms per post on average
+- Estimated time for the first 42 posts with the rules, before / after: 24.8 min / 11.4 min (54% saved). This is modeled from text length, not measured with a stopwatch.
 
 ## Case studies
 

@@ -5,7 +5,9 @@ from datetime import date
 
 import pytest
 
-from triage import extract, load_posts, remote_status, to_markdown, triage, triage_batch
+from triage import (
+    extract, load_posts, remote_status, to_markdown, triage, triage_batch, years_required,
+)
 
 TODAY = date(2027, 1, 4)
 GOOD = """Role: AI Automation Engineer
@@ -61,6 +63,11 @@ def test_instructions_and_keywords_in_the_body_add_nothing():
         ("This is not a remote role.", "no"),
         ("Hybrid, with remote work on Fridays.", "no"),
         ("You will repair remote sensors.", "unclear"),
+        ("Live wherever you want.", "yes"),
+        ("There is no office.", "yes"),
+        ("Our company is a distributed team.", "yes"),
+        ("Location: Anywhere", "yes"),
+        ("You can be remote two days a week.", "no"),
         ("A remote role. You must live in Canada.", "limited"),
     ],
 )
@@ -92,3 +99,27 @@ def test_labels_are_never_loaded(tmp_path):
     path = tmp_path / "posts.jsonl"
     path.write_text(json.dumps({"id": "a", "input": GOOD, "expected": "reject"}), encoding="utf-8")
     assert load_posts(path) == [{"id": "a", "input": GOOD}]
+
+
+@pytest.mark.parametrize(
+    ("text", "years"),
+    [
+        ("Ten years of experience", 10),
+        ("1 to 3 years of experience", 1),
+        ("At least six years in software", 6),
+        ("8+ years' experience", 8),
+        ("Over a decade of Python experience", 10),
+        ("We started twelve years ago", 0),
+        ("Some experience with Python", 0),
+    ],
+)
+def test_years_required(text, years):
+    assert years_required(text) == years
+
+
+@pytest.mark.parametrize(
+    ("title", "score"),
+    [("AI Sales Representative", 50), ("AI Sales Engineer", 65), ("AI Tutor", 65)],
+)
+def test_other_work_in_the_title_loses_points(title, score):
+    assert decide(GOOD.replace("AI Automation Engineer", title)).score == score

@@ -18,6 +18,13 @@ max_skills = 40 # ...up to this many points.
 # The title needs a subject and a building word for full points. A subject alone gets half.
 subjects = ["ai", "automation", "mcp", "agentic", "agent", "agents", "llm", "workflow", "forward-deployed", "forward deployed", "prompt"]
 builders = ["engineer", "developer", "builder", "architect"]
+# Jobs mainly about something else get no title points, even with "AI" in the title.
+# With a building word as well, such as "AI Sales Engineer", they get half.
+other_work = [
+  "sales", "account executive", "account manager", "business development", "marketing",
+  "recruiter", "recruiting", "talent", "human resources", "hr", "finance", "accountant",
+  "legal", "counsel", "lawyer",
+]
 
 [skills]
 # Each group counts once, however often it is mentioned.

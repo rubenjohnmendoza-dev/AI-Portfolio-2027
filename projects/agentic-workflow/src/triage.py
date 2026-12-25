@@ -78,27 +78,56 @@ def _chatty_to_labels(text: str) -> str:
 
 # Step 3: check the facts the extractor doesn't cover.
 
+_NUMBERS = {word: n for n, word in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty".split(), 1)} | {"decade": 10}
+_COUNT = rf"(?:\d{{1,2}}|{'|'.join(_NUMBERS)})"
+
+# Working from a fixed place, or remote for only part of the week.
 NOT_REMOTE = re.compile(
     r"\bon-?site\b|\bin-office\b|\bhybrid\b|\bin our office\b|\bnot (?:a )?(?:fully )?remote\b"
-    r"|\bno remote\b", re.I)
+    r"|\bno remote\b|\b(?:partly|partially|occasional(?:ly)?) remote\b"
+    rf"|\bremote(?:ly)?\b[^.\n]{{0,30}}\b{_COUNT} days? (?:a|per|each) week\b"
+    rf"|\b{_COUNT} days? (?:a|per|each) week\b[^.\n]{{0,30}}\b(?:office|remote(?:ly)?)\b", re.I)
+# Four ways posts say it: "remote", free choice of place, no office, or a spread-out team.
 REMOTE = re.compile(
     r"\b(?:fully|100%) remote\b|\bremote[- ](?:role|position|job|team|company|first|work)\b"
-    r"|\bwork from (?:anywhere|home|any country)\b", re.I)
+    r"|\b(?:work|live|based)(?:s|ing)? (?:from )?(?:home|anywhere|wherever|any country)\b"
+    r"|\b(?:choose|pick|decide) where (?:you|to) (?:work|live)\b"
+    r"|\b(?:no|without an?|(?:don't|do not) have an?|nobody has an?) (?:physical |central )?office\b"
+    r"|\b(?:fully )?distributed (?:team|company)\b"
+    r"|\bteam is (?:fully )?(?:distributed|remote)\b"
+    r"|\b(?:team|we|we're|colleagues)\b[^.\n]{0,30}\b(?:across|over) \w+ (?:countries|continents|time zones)\b",
+    re.I)
 LOCATION = re.compile(r"^\W*location\W+(.+)$", re.I | re.M)
+REMOTE_LOCATION = re.compile(r"\b(?:remote|anywhere|worldwide|global|home-based|distributed)\b", re.I)
 LIMITED = re.compile(
-    r"\b(?:residents|citizens) only\b|\bauthori[sz]ed to work in\b"
-    r"|\bmust (?:live|reside|be based|be located) in\b|\b(?:US|USA|UK|EU|Canada)[- ]only\b", re.I)
-YEARS = re.compile(r"\b(\d{1,2})\s?(?:\+|(?:-|–|to)\s?\d{1,2})?\s?(?:years|yrs)\b", re.I)
+    r"\b(?:residents|citizens) only\b|\b(?:authori[sz]ed|eligible|right) to work in\b"
+    r"|\bmust (?:live|reside|be based|be located) in\b|\b(?:US|USA|UK|EU|Canada)[- ]only\b"
+    r"|\b(?:people|candidates|applicants|anyone) (?:who are |who )?(?:based|located|living|live) in\b",
+    re.I)
+# A number of years counts only when it is about experience, not the company's age.
+YEARS = re.compile(
+    rf"\b({_COUNT})(?:[- ]plus| or more|\s?\+)?(?:\s?(?:-|–|to)\s?{_COUNT})?"
+    r"(?:\s(?:years|yrs))?(?: or more| plus)?(?:'| of| in| working| building)*"
+    r"\s(?:[\w-]+\s){0,2}?experience\b"
+    rf"|\b(?:at least|minimum(?: of)?) (?:a )?({_COUNT})(?:\s(?:years|yrs))?\b", re.I)
 
 
 def remote_status(text: str) -> str:
     """Return "yes", "no", "limited" or "unclear"."""
     location = LOCATION.search(text)
-    if NOT_REMOTE.search(text) or (location and "remote" not in location[1].lower()):
+    if NOT_REMOTE.search(text) or (location and not REMOTE_LOCATION.search(location[1])):
         return "no"
     if not location and not REMOTE.search(text):
         return "unclear"
     return "limited" if LIMITED.search(text) else "yes"
+
+
+def years_required(text: str) -> int:
+    """Return the highest minimum experience asked for, in years, or 0 if none is found."""
+    found = [(m[1] or m[2]).lower() for m in YEARS.finditer(text)]
+    return max((_NUMBERS.get(n) or int(n) for n in found), default=0)
 
 
 def has_term(term: str, text: str) -> bool:
@@ -127,9 +156,12 @@ def triage(job_id: str, text: str, today: date) -> Triage:
     role = post.role or ""
     subject = any(has_term(t, role) for t in CRITERIA["role"]["subjects"])
     builder = any(has_term(t, role) for t in CRITERIA["role"]["builders"])
+    other_work = any(has_term(t, role) for t in CRITERIA["role"]["other_work"])
     if not role:
         checks.append("Couldn't find the job title")
-    elif subject and builder:
+    elif other_work and not builder:
+        reasons.append("The title is mainly about other work, such as sales or hiring")
+    elif subject and builder and not other_work:
         score += points["role"]
         reasons.append("The title matches the target roles")
     elif subject:
@@ -144,7 +176,7 @@ def triage(job_id: str, text: str, today: date) -> Triage:
     score += min(points["skill"] * len(groups), points["max_skills"])
     reasons.append(f"Matching skills: {', '.join(groups)}" if groups else "No matching skills")
 
-    years = max((int(y) for y in YEARS.findall(text)), default=0)
+    years = years_required(text)
     if years > limits["max_years_experience"]:
         checks.append(f"Asks for {years} or more years of experience")
 

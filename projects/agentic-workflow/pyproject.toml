@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Triage workflow that ranks job posts against written criteria"
 readme = "README.md"
 requires-python = "==3.13.*"
-dependencies = ["pydantic>=2"]
+dependencies = [
+    "anthropic>=2.25,<3",
+    "pydantic>=2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]

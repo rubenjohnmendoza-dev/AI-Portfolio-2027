@@ -36,3 +36,4 @@ MCP servers, agentic workflows and automation case studies.
 ## Contact
 
 - GitHub: [rubenjohnmendoza-dev](https://github.com/rubenjohnmendoza-dev)
+- LinkedIn: [ruben-john-mendoza](https://www.linkedin.com/in/ruben-john-mendoza/)

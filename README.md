@@ -7,7 +7,7 @@ MCP servers, agentic workflows and automation case studies.
 | # | Project | Status | Business impact | Demo |
 |---|---|---|---|---|
 | 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [TBD] |
-| 2 | [Agentic workflow with evals and before/after metrics](projects/agentic-workflow/README.md) | Planned | [TBD] | [TBD] |
+| 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | First version working locally, below its accuracy target | Estimated 49% less time | [TBD] |
 | 3 | Forward-deployed case study based on my BPO automation work | Planned | [TBD] | [TBD] |
 
 ### Project 1: Custom MCP Server for a real workflow
@@ -18,11 +18,12 @@ MCP servers, agentic workflows and automation case studies.
 - Estimated time for 20 posts, before / after: 18.2 min / 8.5 min with modeled checking and fixing (53.4% saved). Tool time alone is 0.028 s, an upper limit of over 99.9% saved.
 - The manual baseline is estimated from text length, not measured with a stopwatch. See the [benchmark results](evals/benchmark-results.md).
 
-### Project 2: Agentic workflow with evals and before/after metrics
+### Project 2: Agentic job triage and shortlist with evals
 
-- Workflow it automates: [TBD]
-- Eval results: [TBD]
-- Time per task, before / after: [TBD] / [TBD]
+- Workflow it automates: sorting job posts into shortlist, review and reject, with a reason for each
+- Eval results on 12 invented test posts: 75% decision accuracy (target 80%), 75% precision, 75% recall, and no good fits rejected or poor fits shortlisted
+- Runtime: 0.33 ms per post on average. It uses fixed rules and calls no AI model.
+- Estimated time for 24 posts, before / after: 14.2 min / 7.2 min (49% saved). This is modeled from text length, not measured with a stopwatch.
 
 ### Project 3: Forward-deployed case study based on my BPO automation work
 

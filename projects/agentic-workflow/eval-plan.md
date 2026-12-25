@@ -39,3 +39,35 @@ Time saved is always an estimate from text length. No human is timed.
 1. Write the posts, labels, criteria and thresholds. Commit them before the workflow code.
 2. Build and improve the workflow using `dev` only.
 3. Run `test` and report the result, including every wrong decision.
+
+## Results
+
+Run on 25 December 2026, once, after the code was finished. Full output: [results/eval-results.md](results/eval-results.md).
+
+| Metric | Threshold | `test` result | Met? |
+|---|---|---|---|
+| Decision accuracy | At least 80% | 75% (9 of 12) | No |
+| Shortlist precision | At least 90% | 75% (3 of 4) | No |
+| Shortlist recall | At least 80% | 75% (3 of 4) | No |
+| Serious misses | 0 | 0 | Yes |
+| Runtime for each post | None | 0.33 ms on average | Not applicable |
+
+`dev` scored 100%, but the workflow was built with those posts, so that isn't evidence of quality.
+
+### Wrong decisions
+
+| Post | What happened | Cause |
+|---|---|---|
+| `t02` | A good fit went to review | "Nobody has an office, so live wherever you like" isn't a remote phrase it knows |
+| `t08` | A borderline job was shortlisted | It reads "10 years" but not "ten years" |
+| `t11` | An AI sales job went to review | "AI" in the title plus remote work scores exactly 45, the review cut-off |
+
+### Limits
+
+- With 12 test posts, one decision changes accuracy by about 8 points.
+- The same author (Claude Code, directed by me) wrote the posts, labels and workflow, so `test` was unseen by the code but not independent.
+- The workflow hasn't been run on real job posts.
+
+### Next round
+
+Fix the three causes, then write new test posts. These 12 are no longer unseen, so they should move to `dev`.

@@ -38,6 +38,8 @@ Full method and results for all 20 posts: [benchmark-results.md](benchmark-resul
 | 2026-12-25 | Job post tracker | Post 5 | tool (measured) | 1.39 ms | 2 | |
 | 2026-12-25 | Job post tracker | All 20 posts | manual (modeled) | 18.2 min | Not modeled | Estimate, not a human time |
 | 2026-12-25 | Job post tracker | All 20 posts | tool (measured) | 0.028 s | 23 of 120 fields | 80.8% field accuracy |
+| 2026-12-25 | Job triage | All 24 posts | manual (modeled) | 14.2 min | Not modeled | Estimate, not a human time |
+| 2026-12-25 | Job triage | All 24 posts | tool plus reading (modeled) | 7.2 min | 3 of 24 decisions | [Eval results](../projects/agentic-workflow/results/eval-results.md) |
 
 ## Summary
 
@@ -47,6 +49,6 @@ Minutes saved per week = minutes saved per task × tasks per week.
 | Project | Task | Manual median | Tool median | Saved per task | Tasks per week | Saved per week |
 |---|---|---|---|---|---|---|
 | Project 1 | Extract 6 fields from a job post | 0.91 min (modeled) | 1.36 ms (measured) | About 0.9 min (estimated upper limit) | Not measured | Not calculated |
-| Project 2 | Not started | No data | No data | No data | No data | No data |
+| Project 2 | Triage one job post | 0.59 min (modeled average) | 0.30 min (modeled average, with reading) | About 0.3 min (estimated) | Not measured | Not calculated |
 
 With modeled checking and fixing included, the estimated saving for all 20 posts drops from 18.2 to 9.7 minutes (53.4%), or about 0.5 minutes per post.

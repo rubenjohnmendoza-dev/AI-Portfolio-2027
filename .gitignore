@@ -31,3 +31,6 @@ desktop.ini
 
 # Private drafts, kept outside this repository
 portfolio-assets/
+
+# Real job-post text belongs to the employers. Only the manifest is shared.
+*.local.jsonl

@@ -28,3 +28,6 @@ node_modules/
 *.log
 Thumbs.db
 desktop.ini
+
+# Private drafts, kept outside this repository
+portfolio-assets/

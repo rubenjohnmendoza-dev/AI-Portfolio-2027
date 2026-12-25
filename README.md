@@ -36,6 +36,11 @@ MCP servers, agentic workflows and automation case studies.
 
 - [Setting up Claude skills and MCP servers safely on Windows](case-studies/01-secure-claude-skill-setup.md) (draft)
 
+## Demos
+
+- [Loom recording guide](demos/loom-recording-guide.md) and [Project 1 demo script](demos/project-1-demo-script.md)
+- Recordings: [TBD]
+
 ## Contact
 
 - GitHub: [rubenjohnmendoza-dev](https://github.com/rubenjohnmendoza-dev)

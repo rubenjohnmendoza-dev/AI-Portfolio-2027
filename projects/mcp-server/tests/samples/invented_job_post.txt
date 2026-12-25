@@ -1,0 +1,19 @@
+Role: AI Automation Engineer
+Company: Example Harbor Labs (invented)
+Pay: USD 25 - 35 per hour
+Location: Remote
+
+About the job:
+You will build small tools that remove repetitive work for our support team.
+
+Key skills:
+- Python
+- MCP servers
+- Git and GitHub
+- At least 1 year of experience with SQL and Docker
+
+Nice to have:
+- Kubernetes
+
+Deadline: January 31, 2027
+Apply here: https://example.com/jobs/ai-automation-engineer

@@ -12,22 +12,41 @@ Times for the same task done by hand (before) and with the tool (after).
 
 Use only personal, public or invented data. Don't log employer or client details here.
 
+## Job post tracker: how these numbers were made
+
+**The baseline is modeled, not timed. No human did these tasks with a stopwatch.** I chose an automated benchmark instead of steps 2 and 3 above.
+
+- **Manual (modeled):** estimated from text length, as reading the post at 238 words per minute and typing the six fields at 40 words per minute.
+- **Tool (measured):** the median of 20 real calls per post. It covers the tool only, not pasting, Claude's response time, checking or fixing.
+- **Errors to fix:** fields that didn't match the known answer.
+
+Full method and results for all 20 posts: [benchmark-results.md](benchmark-results.md). The first five posts are in [job-post-timing-set.md](job-post-timing-set.md).
+
 ## Runs
 
-| Date | Project | Task | Method (manual / tool) | Minutes | Errors to fix | Notes |
+| Date | Project | Task | Method (manual / tool) | Time | Errors to fix | Notes |
 |---|---|---|---|---|---|---|
-| | | | | | | |
-| | | | | | | |
-| | | | | | | |
-| | | | | | | |
-| | | | | | | |
+| 2026-12-25 | Job post tracker | Post 1 | manual (modeled) | 1.02 min | Not modeled | Estimate, not a human time |
+| 2026-12-25 | Job post tracker | Post 2 | manual (modeled) | 1.05 min | Not modeled | Estimate, not a human time |
+| 2026-12-25 | Job post tracker | Post 3 | manual (modeled) | 1.03 min | Not modeled | Estimate, not a human time |
+| 2026-12-25 | Job post tracker | Post 4 | manual (modeled) | 1.12 min | Not modeled | Estimate, not a human time |
+| 2026-12-25 | Job post tracker | Post 5 | manual (modeled) | 1.25 min | Not modeled | Estimate, not a human time |
+| 2026-12-25 | Job post tracker | Post 1 | tool (measured) | 1.30 ms | 0 | |
+| 2026-12-25 | Job post tracker | Post 2 | tool (measured) | 1.65 ms | 0 | |
+| 2026-12-25 | Job post tracker | Post 3 | tool (measured) | 1.37 ms | 0 | |
+| 2026-12-25 | Job post tracker | Post 4 | tool (measured) | 1.37 ms | 0 | |
+| 2026-12-25 | Job post tracker | Post 5 | tool (measured) | 1.39 ms | 2 | |
+| 2026-12-25 | Job post tracker | All 20 posts | manual (modeled) | 18.2 min | Not modeled | Estimate, not a human time |
+| 2026-12-25 | Job post tracker | All 20 posts | tool (measured) | 0.028 s | 23 of 120 fields | 80.8% field accuracy |
 
 ## Summary
 
 Minutes saved per task = manual median − tool median.
 Minutes saved per week = minutes saved per task × tasks per week.
 
-| Project | Task | Manual median (min) | Tool median (min) | Saved per task (min) | Tasks per week | Saved per week (min) |
+| Project | Task | Manual median | Tool median | Saved per task | Tasks per week | Saved per week |
 |---|---|---|---|---|---|---|
-| Project 1 | [TBD] | [TBD] | [TBD] | [TBD] | [TBD] | [TBD] |
-| Project 2 | [TBD] | [TBD] | [TBD] | [TBD] | [TBD] | [TBD] |
+| Project 1 | Extract 6 fields from a job post | 0.91 min (modeled) | 1.36 ms (measured) | About 0.9 min (estimated upper limit) | Not measured | Not calculated |
+| Project 2 | Not started | No data | No data | No data | No data | No data |
+
+With modeled checking and fixing included, the estimated saving for all 20 posts drops from 18.2 to 9.7 minutes (53.4%), or about 0.5 minutes per post.

@@ -25,6 +25,18 @@
       "type": "stdio",
       "command": "uvx",
       "args": ["--python", "3.13", "mcp-server-fetch==2026.12.18"]
+    },
+    "job-post-tracker": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "--directory",
+        "C:\\Users\\YOUR_USER\\AI-Portfolio-2027\\projects\\mcp-server",
+        "python",
+        "src/server.py"
+      ]
     }
   }
 }

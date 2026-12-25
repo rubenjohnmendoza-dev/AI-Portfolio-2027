@@ -1,7 +1,7 @@
 [project]
 name = "portfolio-mcp-server"
 version = "0.1.0"
-description = "Starter MCP server for a real workflow"
+description = "MCP server that turns pasted job posts into structured data"
 readme = "README.md"
 requires-python = "==3.13.*"
 dependencies = ["mcp[cli]>=2.4.1,<3"]

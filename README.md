@@ -6,14 +6,17 @@ MCP servers, agentic workflows and automation case studies.
 
 | # | Project | Status | Business impact | Demo |
 |---|---|---|---|---|
-| 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | Skeleton | [TBD] | [TBD] |
+| 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [TBD] |
 | 2 | [Agentic workflow with evals and before/after metrics](projects/agentic-workflow/README.md) | Planned | [TBD] | [TBD] |
 | 3 | Forward-deployed case study based on my BPO automation work | Planned | [TBD] | [TBD] |
 
 ### Project 1: Custom MCP Server for a real workflow
 
-- Workflow it supports: [TBD]
-- Time per task, before / after: [TBD] / [TBD]
+- Workflow it supports: turning pasted job posts into structured data for a job tracker
+- What it does: `extract_job_post` returns the role, company, pay, key skills, deadline and source link as JSON
+- Measured on 20 invented posts: 80.8% field accuracy, 1.41 ms average tool latency
+- Estimated time for 20 posts, before / after: 18.2 min / 8.5 min with modeled checking and fixing (53.4% saved). Tool time alone is 0.028 s, an upper limit of over 99.9% saved.
+- The manual baseline is estimated from text length, not measured with a stopwatch. See the [benchmark results](evals/benchmark-results.md).
 
 ### Project 2: Agentic workflow with evals and before/after metrics
 

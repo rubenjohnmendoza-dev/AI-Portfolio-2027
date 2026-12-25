@@ -6,37 +6,36 @@ All posts are invented. Decisions and runtime are measured. **Time saved is esti
 
 ## Summary
 
-| Metric | `test` (12 posts) | `dev` (12 posts) |
+| Metric | `test` (18 posts) | `dev` (24 posts) |
 |---|---|---|
-| Decision accuracy | 75% (9 of 12) | 100% (12 of 12) |
-| Shortlist precision | 75% (3 of 4) | 100% (4 of 4) |
-| Shortlist recall | 75% (3 of 4) | 100% (4 of 4) |
+| Decision accuracy | 89% (16 of 18) | 100% (24 of 24) |
+| Shortlist precision | 86% (6 of 7) | 100% (8 of 8) |
+| Shortlist recall | 100% (6 of 6) | 100% (8 of 8) |
 | Serious misses | 0 | 0 |
-| Average runtime per post | 0.33 ms | 0.26 ms |
+| Average runtime per post | 0.34 ms | 0.36 ms |
 
 ## Decisions on `test`
 
 | Label | Decided shortlist | Decided review | Decided reject |
 |---|---|---|---|
-| shortlist | 3 | 1 | 0 |
-| review | 1 | 3 | 0 |
-| reject | 0 | 1 | 3 |
+| shortlist | 6 | 0 | 0 |
+| review | 1 | 5 | 0 |
+| reject | 0 | 1 | 5 |
 
 Wrong decisions:
 
 | Post | Tags | Label | Decision | Score | Reasons given |
 |---|---|---|---|---|---|
-| t02 | chatty | shortlist | review | 50 | The post doesn't clearly say whether it is remote. The title matches the target roles. Matching skills: LLMs, Python |
-| t08 | too-senior | review | shortlist | 90 | Fully remote. The title matches the target roles. Matching skills: Workflow automation, Python, APIs |
-| t11 | unrelated, ai-buzzwords | reject | review | 45 | Fully remote. The title is related, but may not be a building role. No matching skills |
+| v12 | related-role | review | shortlist | 80 | Fully remote. The title matches the target roles. Matching skills: MCP, Python |
+| v15 | on-site-wording | reject | review | 60 | The post doesn't clearly say whether it is remote. The title matches the target roles. Matching skills: LLMs, Python, APIs |
 
 ## Decisions on `dev`
 
 | Label | Decided shortlist | Decided review | Decided reject |
 |---|---|---|---|
-| shortlist | 4 | 0 | 0 |
-| review | 0 | 4 | 0 |
-| reject | 0 | 0 | 4 |
+| shortlist | 8 | 0 | 0 |
+| review | 0 | 8 | 0 |
+| reject | 0 | 0 | 8 |
 
 Wrong decisions:
 
@@ -46,11 +45,11 @@ Wrong decisions:
 
 ## Estimated time saved
 
-| For all 24 posts | Time | Type |
+| For all 42 posts | Time | Type |
 |---|---|---|
-| By hand | 14.2 min | Estimated |
-| With the workflow | 7.2 min | Estimated |
-| Saved | 7.0 min (49%) | Estimated |
+| By hand | 24.8 min | Estimated |
+| With the workflow | 11.4 min | Estimated |
+| Saved | 13.4 min (54%) | Estimated |
 
 - **By hand:** read every post once at 238 words per minute, then type a 15-word reason at 40 words per minute.
 - **With the workflow:** read its reasons for every post, then read each "review" post in full and type a reason. It leaves out collecting the posts and correcting wrong decisions.

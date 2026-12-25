@@ -7,7 +7,7 @@ MCP servers, agentic workflows and automation case studies.
 | # | Project | Status | Business impact | Demo |
 |---|---|---|---|---|
 | 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [CLI demo](demos/cli-demo-output.md#project-1-job-post-tracker) |
-| 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Claude agent built, not yet measured. Fixed rules work only on familiar wording | Estimated 54% less time with the rules, on familiar wording | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
+| 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Agent measured on 28 real posts: 86% right, against 61% for fixed rules | Estimated 54% less time with the rules, on familiar wording. Not yet estimated for the agent | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
 
 ### Project 1: Custom MCP Server for a real workflow
 
@@ -19,13 +19,20 @@ MCP servers, agentic workflows and automation case studies.
 
 ### Project 2: Agentic job triage and shortlist with evals
 
-- Workflow it automates: sorting job posts into shortlist, review and reject, with a reason for each
-- Two ways to run it: a Claude agent with tools and checked decisions, and fixed rules as the fallback. A mock mode runs the agent without an API key.
-- Claude agent: 37 offline tests pass, but its accuracy, latency and cost **haven't been measured yet**
-- Fixed rules on 18 new invented posts: 89% decision accuracy (target 80%), 86% shortlist precision (target 90%, missed), 100% recall (target 80%), and no good fits rejected or poor fits shortlisted
-- Fixed rules on 24 harder posts: **33% decision accuracy**, no better than always giving the same answer, with 5 serious misses. This shows why a model is worth testing.
-- Runtime of the fixed rules: 0.34 ms per post on average
-- Estimated time for the first 42 posts with the rules, before / after: 24.8 min / 11.4 min (54% saved). This is modeled from text length, not measured with a stopwatch.
+- Workflow it automates: sorting job posts into shortlist, review and reject, with a reason and quotes for each
+- **Works with more than one vendor:** the same agent runs on DeepSeek or Claude, or falls back to fixed rules. Only DeepSeek has been measured.
+- **Guardrails in code:** strict schema, a check that every quote is in the post, capped retries, a hard $0.50 budget and a trace for every post. 135 offline tests pass.
+
+| Decision accuracy | Fixed rules | DeepSeek agent |
+|---|---|---|
+| 18 easier invented posts | 89% | 100% |
+| 24 harder adversarial posts | 33% | 100% |
+| 28 real public posts | 61% | **86%** |
+
+- **On real posts:** 100% shortlist recall and no critical errors, but 67% shortlist precision (4 of 6), below the 90% target
+- **Speed and cost on real posts:** 1.44 s median per post, and an estimated $0.033 per 100 posts
+- **Limits:** the real posts were labelled in this repository with a [documented rubric](evals/datasets/public-job-posts/README.md), not by an external panel. Always answering "review" would score 61% on them.
+- Estimated time for 42 invented posts with the rules, before / after: 24.8 min / 11.4 min (54% saved). This is modeled from text length, not measured with a stopwatch.
 
 ## Case studies
 

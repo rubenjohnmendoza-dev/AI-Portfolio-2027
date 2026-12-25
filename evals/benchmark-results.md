@@ -120,17 +120,19 @@ The tool-only saving is an upper limit. It leaves out pasting the post, Claude's
 
 ## Project 2: job triage workflow
 
-A separate eval, on 18 new invented posts. The full report is in [eval-results.md](../projects/agentic-workflow/results/eval-results.md).
+A separate eval, with its own [report](../projects/agentic-workflow/results/agent-eval-results.md). It compares the fixed rules with an LLM agent running on DeepSeek (`deepseek-flash`), measured on 25 December 2026.
 
-| Metric | Target | Result |
-|---|---|---|
-| Decision accuracy | At least 80% | 89% (16 of 18) |
-| Shortlist precision | At least 90% | 86% (6 of 7), missed |
-| Shortlist recall | At least 80% | 100% (6 of 6) |
-| Serious misses | 0 | 0 |
-| Average runtime per post | None | 0.34 ms |
+| Metric | Target | Rules, 18 easier | Agent, 18 easier | Rules, 24 harder | Agent, 24 harder | Rules, 28 real | Agent, 28 real |
+|---|---|---|---|---|---|---|---|
+| Decision accuracy | At least 80% | 89% | 100% | 33% | 100% | 61% | **86%** |
+| Shortlist precision | At least 90% | 86%, missed | 100% | 29%, missed | 100% | 33%, missed | **67%, missed** |
+| Shortlist recall | At least 80% | 100% | 100% | 25%, missed | 100% | 100% | 100% |
+| Critical errors | 0 | 0 | 0 | 5, missed | 0 | 0 | 0 |
+| Median latency per post | None | 0.27 ms | 1.46 s | 0.36 ms | 1.47 s | 5.65 ms | 1.44 s |
+| Estimated cost per 100 posts | None | $0 | $0.022 | $0 | $0.023 | $0 | $0.033 |
 
-- These results are for the fixed rules, which call no AI model.
-- **On 24 harder posts, the same rules scored only 33%.** A Claude agent has been added, but its accuracy hasn't been measured yet. See the [round 3 report](../projects/agentic-workflow/results/agent-eval-results.md).
-- The estimated 54% time saved is modeled from text length, not timed with a stopwatch.
-- What a true agentic version would need: [eval plan](../projects/agentic-workflow/eval-plan.md#version-2-what-a-true-agentic-layer-would-need).
+- **The real posts are the best guide.** They come from public job boards. The other posts were invented by the same author as the prompt.
+- **Labels for the real posts were written in this repository** with a [documented rubric](datasets/public-job-posts/README.md), not by an external panel. Always answering `review` would score 61%.
+- **No post fell back to the rules, and no quote was rejected.** One decision was sent back because its facts didn't support it.
+- The agent's wrong decisions are explained in the [failure taxonomy](../projects/agentic-workflow/eval-plan.md#failure-taxonomy).
+- The estimated 54% time saved covers the fixed rules on earlier posts. It is modeled from text length, not timed with a stopwatch.

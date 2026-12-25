@@ -23,30 +23,29 @@ Follow the [Project 1 demo script](project-1-demo-script.md). It has the sample 
 
 Before you record, open these in preview mode:
 
-- [sample-shortlist.md](../projects/agentic-workflow/results/sample-shortlist.md)
-- [eval-results.md](../projects/agentic-workflow/results/eval-results.md)
+- [agent-eval-results.md](../projects/agentic-workflow/results/agent-eval-results.md)
+- [cli-demo-output.md](cli-demo-output.md#with-the-agent)
 
 | Time | Show | Say |
 |---|---|---|
-| 0–10s | The top of the sample shortlist | "Most of the time spent on job posts goes on reading ones that don't fit. This workflow sorts them for me." |
-| 10–20s | Paste the command below and press Enter | "It reads 42 invented posts and scores each one against written criteria. It uses fixed rules, not an AI model." |
-| 20–40s | The sample shortlist: one job under Shortlist, then one under Needs your decision | "Every decision has a reason. When something is unclear, like a location limit, it hands the job to me." |
-| 40–55s | The Summary table in the eval results, `test` column | "On 18 posts it hadn't seen, it got 89% of decisions right. It missed my 90% target for shortlist precision, at 86%." |
-| 55–60s | The wrong decisions under `test` | "I documented the two mistakes instead of tuning the rules to pass the test." |
+| 0–10s | The two decisions table in the CLI demo | "Most of the time spent on job posts goes on reading ones that don't fit. This agent sorts them for me." |
+| 10–25s | Post `a24` in that table | "The keyword rules shortlisted this one. The agent noticed that remote only lasts a month." |
+| 25–40s | The trace line, then run the command below | "Code checks every quote and decision, and logs the cost. If a model invents a quote, it is sent back. If it keeps failing, fixed rules take over." |
+| 40–60s | The Real public posts table in the eval results | "On 28 real posts it got 86% right, against 61% for the rules. It missed my 90% target for shortlist precision, at 67%, and I documented why." |
 
-Command:
+Command, which needs no key:
 
 ```powershell
-uv run --frozen --directory projects/agentic-workflow python src/triage.py data/eval_posts.jsonl --today 2027-01-04
+uv run --frozen --directory projects/agentic-workflow pytest -q
 ```
 
 ## Numbers to get right
 
 | | Project 1 | Project 2 |
 |---|---|---|
-| Quality | 80.8% of fields right on 20 posts | 89% of decisions right on 18 new posts |
-| Weak spot | Tables and chatty posts | Shortlist precision, 86% against a 90% target |
-| Time saved | Estimated 53% | Estimated 54% |
+| Quality | 80.8% of fields right on 20 posts | 86% of decisions right on 28 real posts |
+| Weak spot | Tables and chatty posts | Shortlist precision, 67% against a 90% target |
+| Time saved | Estimated 53% | Estimated 54% with the fixed rules. Not estimated for the agent |
 
 If you mention time saved, say "estimated". It is modeled from text length, not timed.
 

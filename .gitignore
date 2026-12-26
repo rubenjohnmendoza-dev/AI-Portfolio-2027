@@ -34,3 +34,6 @@ portfolio-assets/
 
 # Real job-post text belongs to the employers. Only the manifest is shared.
 *.local.jsonl
+
+# Unfinished local project, too large to share
+projects/unit-g-walkthrough/

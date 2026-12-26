@@ -22,7 +22,7 @@ MCP servers, agentic workflows and automation case studies.
 
 - Workflow it automates: sorting job posts into shortlist, review and reject, with a reason and quotes for each
 - **Works with more than one vendor:** the same agent runs on DeepSeek or Claude, or falls back to fixed rules. Only DeepSeek has been measured.
-- **Guardrails in code:** strict schema, a check that every quote is in the post, capped retries, a hard $0.50 budget and a trace for every post. 135 offline tests pass.
+- **Guardrails in code:** strict schema, a check that every quote is in the post, capped retries, a hard $0.50 budget and a trace for every post. 135 offline tests pass, or 160 with Project 1.
 
 | Decision accuracy | Fixed rules | DeepSeek agent |
 |---|---|---|
@@ -31,7 +31,7 @@ MCP servers, agentic workflows and automation case studies.
 | 28 real public posts | 61% | **86%** |
 
 - **On real posts:** 100% shortlist recall and no critical errors, but 67% shortlist precision (4 of 6), below the 90% target
-- **Speed and cost on real posts:** 1.44 s median per post, and an estimated $0.033 per 100 posts
+- **Speed and cost on real posts:** 1.44 s median per post, and an estimated $0.033 per 100 posts. The full run of 70 posts across all three sets cost an estimated $0.019.
 - **Limits:** the real posts were labelled in this repository with a [documented rubric](evals/datasets/public-job-posts/README.md), not by an external panel. Always answering "review" would score 61% on them.
 - Estimated time for 42 invented posts with the rules, before / after: 24.8 min / 11.4 min (54% saved). This is modeled from text length, not measured with a stopwatch.
 
@@ -49,7 +49,7 @@ MCP servers, agentic workflows and automation case studies.
 
 ## Demos
 
-- [CLI demo](demos/cli-demo-output.md): exact commands and real output for both projects
+- [CLI demo](demos/cli-demo-output.md): exact commands and real output for Projects 1 and 2
 - [Project 1 demo script](demos/project-1-demo-script.md) and [recording guide](demos/loom-recording-guide.md): 60-second walkthroughs
 
 ## Contact

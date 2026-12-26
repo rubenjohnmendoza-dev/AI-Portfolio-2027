@@ -8,7 +8,8 @@ MCP servers, agentic workflows and automation case studies.
 |---|---|---|---|---|
 | 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [CLI demo](demos/cli-demo-output.md#project-1-job-post-tracker) |
 | 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Agent measured on 28 real posts: 86% right, against 61% for fixed rules | Estimated 54% less time with the rules, on familiar wording. Not yet estimated for the agent | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
-| 3 | [Cache Timer Row, a Claude Code mod](projects/cache-timer-row/README.md) | Working locally; a real keep-warm ping is not yet measured | [TBD] | [Script](demos/project-3-demo-script.md) |
+| 3 | [Gatekeeper MCP, human approval for AI actions](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp) | Live demo with invented data, behind an access code | [TBD]. Needs a baseline from a real team | [Script](demos/project-3-demo-script.md) |
+| 4 | [Cache Timer Row, a Claude Code mod](projects/cache-timer-row/README.md) | Working locally; a real keep-warm ping is not yet measured | [TBD] | [Script](demos/project-4-demo-script.md) |
 
 ### Project 1: Custom MCP Server for a real workflow
 
@@ -35,7 +36,17 @@ MCP servers, agentic workflows and automation case studies.
 - **Limits:** the real posts were labelled in this repository with a [documented rubric](evals/datasets/public-job-posts/README.md), not by an external panel. Always answering "review" would score 61% on them.
 - Estimated time for 42 invented posts with the rules, before / after: 24.8 min / 11.4 min (54% saved). This is modeled from text length, not measured with a stopwatch.
 
-### Project 3: Cache Timer Row, a Claude Code mod
+### Project 3: Gatekeeper MCP
+
+- Workflow it protects: an AI assistant proposes a fix for a shipment problem, and a different person has to approve it
+- **A model can't approve by itself.** The approval tool needs a one-time token that only a person can get, on a web page with its own sign-in.
+- **Built on Cloudflare:** a remote MCP server with OAuth, a separate authorization server, a D1 database, and an audit log that shows if anyone changes it
+- **Tested by breaking it:** 226 tests pass. A script breaks 59 controls one at a time, and a test catches each one.
+- **Limits:** the demo sign-in doesn't prove who someone is. The full flow with the access code has passed locally, but hasn't been repeated on the live site.
+- Time saved, before / after: [TBD]
+- Links: [code](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp), [case study](case-studies/02-gatekeeper-mcp.md), [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md). Live endpoint: `https://gatekeeper-mcp.rubenmendoza.workers.dev/mcp`. Ask me for the access code.
+
+### Project 4: Cache Timer Row, a Claude Code mod
 
 - Problem it targets: after a break of over an hour, the next message has to cache the whole conversation again
 - What it does: shows a countdown to cache expiry above the prompt, with buttons to keep the cache warm for 2 or 5 hours
@@ -46,11 +57,13 @@ MCP servers, agentic workflows and automation case studies.
 ## Case studies
 
 - [Setting up Claude skills and MCP servers safely on Windows](case-studies/01-secure-claude-skill-setup.md)
+- [Gatekeeper MCP: an AI assistant that can't approve its own work](case-studies/02-gatekeeper-mcp.md), with its [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md)
 
 ## Demos
 
 - [CLI demo](demos/cli-demo-output.md): exact commands and real output for Projects 1 and 2
 - [Project 1 demo script](demos/project-1-demo-script.md) and [recording guide](demos/loom-recording-guide.md): 60-second walkthroughs
+- [Project 3 demo script](demos/project-3-demo-script.md): Gatekeeper MCP
 
 ## Contact
 

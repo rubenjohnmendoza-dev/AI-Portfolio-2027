@@ -11,7 +11,7 @@ A Claude Code mod that adds a row above the prompt. It counts down to when the s
 
 ## Live demo or Loom link
 
-[TBD]. Plan: [60-second demo script](../../demos/project-3-demo-script.md)
+[TBD]. Plan: [60-second demo script](../../demos/project-4-demo-script.md)
 
 ## Problem it solves
 

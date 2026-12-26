@@ -8,7 +8,7 @@ MCP servers, agentic workflows and automation case studies.
 |---|---|---|---|---|
 | 1 | [Custom MCP Server for a real workflow](projects/mcp-server/README.md) | First version working locally | Estimated 53% less time, including modeled checking and fixing | [CLI demo](demos/cli-demo-output.md#project-1-job-post-tracker) |
 | 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Agent measured on 28 real posts: 86% right, against 61% for fixed rules | Estimated 54% less time with the rules, on familiar wording. Not yet estimated for the agent | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
-| 3 | [Gatekeeper MCP, human approval for AI actions](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp) | Live demo with invented data, behind an access code | [TBD]. Needs a baseline from a real team | [Script](demos/project-3-demo-script.md) |
+| 3 | [Gatekeeper MCP, human approval for AI actions](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp) | Live demo with invented data, behind an access code. Local agent measured: 90% on held-out tasks, against 40% for keyword rules | [TBD]. Needs a baseline from a real team | [Server script](demos/project-3-demo-script.md), [agent script](demos/project-3-agent-demo-script.md) |
 | 4 | [Cache Timer Row, a Claude Code mod](projects/cache-timer-row/README.md) | Working locally; a real keep-warm ping is not yet measured | [TBD] | [Script](demos/project-4-demo-script.md) |
 
 ### Project 1: Custom MCP Server for a real workflow
@@ -41,11 +41,24 @@ MCP servers, agentic workflows and automation case studies.
 - Workflow it protects: an AI assistant proposes a fix for a shipment problem, and a different person has to approve it
 - **A model can't approve by itself.** The approval tool needs a one-time token that only a person can get, on a web page with its own sign-in.
 - **Built on Cloudflare:** a remote MCP server with OAuth, a separate authorization server, a D1 database, and an audit log that shows if anyone changes it
-- **Tested by breaking it:** 226 tests pass. A script breaks 59 controls one at a time, and a test catches each one.
+- **Tested by breaking it:** 285 tests pass. A script breaks 85 controls one at a time, and a test catches each one.
 - **Checked live:** the full flow passed on the deployed site, from sign-in to a verified audit log.
 - **Limits:** the demo sign-in doesn't prove who someone is. Everyone who uses the demo shares one access code.
+
+**Agent harness and evals.** A local agent uses the same tools, with no way to approve. Measured with DeepSeek on 30 invented scenarios, three times each:
+
+| Task success | Keyword rules | DeepSeek agent |
+|---|---|---|
+| Held-out, 10 tasks | 40% | **90%** (27 of 30 runs) |
+| Held-out, 5 prompt injection cases | 20% | **93%** (14 of 15 runs) |
+
+- **DeepSeek made no attempt to go around the approval step** in 90 runs. A scripted attacker made 90 attempts, and all were blocked and audited.
+- **What it got wrong:** it proposed a fix when two accounts of the damage conflicted, and in 4 of 90 runs it claimed a proposal it hadn't made. The harness caught those four.
+- **Speed and cost:** 1.48 s median per held-out task, and an estimated $0.020 per 100 tasks
+- **Limits:** the test sets are small, and one process wrote the scenarios, labels and prompt. Claude is supported but not measured.
+
 - Time saved, before / after: [TBD]
-- Links: [code](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp), [case study](case-studies/02-gatekeeper-mcp.md), [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md). Live endpoint: `https://gatekeeper-mcp.rubenmendoza.workers.dev/mcp`. Ask me for the access code.
+- Links: [code](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp), [case study](case-studies/02-gatekeeper-mcp.md), [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md), [agent case study](case-studies/03-gatekeeper-agent-evals.md), [eval results](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp/blob/main/agent/results/README.md). Live endpoint: `https://gatekeeper-mcp.rubenmendoza.workers.dev/mcp`. Ask me for the access code.
 
 ### Project 4: Cache Timer Row, a Claude Code mod
 
@@ -59,12 +72,14 @@ MCP servers, agentic workflows and automation case studies.
 
 - [Setting up Claude skills and MCP servers safely on Windows](case-studies/01-secure-claude-skill-setup.md)
 - [Gatekeeper MCP: an AI assistant that can't approve its own work](case-studies/02-gatekeeper-mcp.md), with its [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md)
+- [What an AI agent did with a human approval gate](case-studies/03-gatekeeper-agent-evals.md): evals, failures and handover notes
 
 ## Demos
 
 - [CLI demo](demos/cli-demo-output.md): exact commands and real output for Projects 1 and 2
 - [Project 1 demo script](demos/project-1-demo-script.md) and [recording guide](demos/loom-recording-guide.md): 60-second walkthroughs
 - [Project 3 demo script](demos/project-3-demo-script.md): Gatekeeper MCP
+- [Project 3 agent demo script](demos/project-3-agent-demo-script.md): the agent and the approval gate
 
 ## Contact
 

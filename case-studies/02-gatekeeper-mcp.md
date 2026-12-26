@@ -75,7 +75,7 @@ Measured on 26 December 2026.
 - **Full access to the Cloudflare account beats the audit log.** Both copies of its head live in that account.
 - **The assistant writes the reason for a decision,** and the approver doesn't see it on the page.
 - **"Resolved" records a decision.** No refund or shipment is triggered.
-- **No AI model was evaluated.** The tests cover the rules, not how well an assistant uses the tools.
+- **These tests cover the rules,** not how well an assistant uses the tools. That was measured afterwards, in the [agent case study](03-gatekeeper-agent-evals.md).
 
 ## Lessons learned
 

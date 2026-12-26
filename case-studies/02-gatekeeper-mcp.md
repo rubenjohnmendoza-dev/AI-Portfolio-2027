@@ -64,14 +64,14 @@ Measured on 26 December 2026.
 | Threats linked to a named test | 23 | A test fails if a name doesn't exist |
 | Access code guesses let through, live | 10, then refused | 30 wrong codes from one address |
 | Requests to `/mcp` let through, live | 139, against a limit of 120 | One address over one connection |
-| Full flow on the deployed site | Passed before the access code was added. Not repeated since | A script that plays both users. With the code, it has passed only on local servers |
+| Full flow on the deployed site, with the access code | All 8 steps passed | A script that plays both users. The passing run retried one network connection, and an earlier attempt stopped partway with nothing approved |
 | Time saved | [TBD] | Needs a baseline from a real team |
 
 ## Real limits
 
 - **The demo sign-in proves nothing about identity.** Anyone with the access code can pick any demo user. The human check is only as strong as the sign-in, and real use needs a company login. That is documented, not built.
 - **Flood limits are approximate** and counted separately in each Cloudflare location.
-- **The correct access code hasn't been tested on the deployed site.** Only the refusals have.
+- **The access code is shared.** It can't be withdrawn from one person without changing it for everyone.
 - **Full access to the Cloudflare account beats the audit log.** Both copies of its head live in that account.
 - **The assistant writes the reason for a decision,** and the approver doesn't see it on the page.
 - **"Resolved" records a decision.** No refund or shipment is triggered.

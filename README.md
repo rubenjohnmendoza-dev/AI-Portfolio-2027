@@ -42,7 +42,8 @@ MCP servers, agentic workflows and automation case studies.
 - **A model can't approve by itself.** The approval tool needs a one-time token that only a person can get, on a web page with its own sign-in.
 - **Built on Cloudflare:** a remote MCP server with OAuth, a separate authorization server, a D1 database, and an audit log that shows if anyone changes it
 - **Tested by breaking it:** 226 tests pass. A script breaks 59 controls one at a time, and a test catches each one.
-- **Limits:** the demo sign-in doesn't prove who someone is. The full flow with the access code has passed locally, but hasn't been repeated on the live site.
+- **Checked live:** the full flow passed on the deployed site, from sign-in to a verified audit log.
+- **Limits:** the demo sign-in doesn't prove who someone is. Everyone who uses the demo shares one access code.
 - Time saved, before / after: [TBD]
 - Links: [code](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp), [case study](case-studies/02-gatekeeper-mcp.md), [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md). Live endpoint: `https://gatekeeper-mcp.rubenmendoza.workers.dev/mcp`. Ask me for the access code.
 

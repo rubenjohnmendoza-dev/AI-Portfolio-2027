@@ -10,6 +10,7 @@ MCP servers, agentic workflows and automation case studies.
 | 2 | [Agentic job triage and shortlist with evals](projects/agentic-workflow/README.md) | Agent measured on 28 real posts: 86% right, against 61% for fixed rules | Estimated 54% less time with the rules, on familiar wording. Not yet estimated for the agent | [CLI demo](demos/cli-demo-output.md#project-2-job-triage--shortlist) |
 | 3 | [Gatekeeper MCP, human approval for AI actions](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp) | Live demo with invented data, behind an access code. Local agent measured: 90% on held-out tasks, against 40% for keyword rules | [TBD]. Needs a baseline from a real team | [Server script](demos/project-3-demo-script.md), [agent script](demos/project-3-agent-demo-script.md) |
 | 4 | [Cache Timer Row, a Claude Code mod](projects/cache-timer-row/README.md) | Working locally; a real keep-warm ping is not yet measured | [TBD] | [Script](demos/project-4-demo-script.md) |
+| 5 | [Chronicle v2, no repeated side effects when an AI agent plans again](https://github.com/rubenjohnmendoza-dev/chronicle) | Working locally as an MCP proxy. Tested with a real model on invented tickets | With DeepSeek as the agent, duplicate refunds in 0 of 30 runs, against 8 of 30 without it. It held back a needed refund in 6 of 30. Time saved: [TBD] | [Script](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/demo-script.md) |
 
 ### Project 1: Custom MCP Server for a real workflow
 
@@ -68,11 +69,29 @@ MCP servers, agentic workflows and automation case studies.
 - Tokens and time saved, before / after: [TBD]
 - What went wrong: the [postmortem](projects/cache-timer-row/POSTMORTEM.md) covers a layout conflict that turned out not to exist
 
+### Project 5: Chronicle v2
+
+- Problem it targets: a refund goes through, but the answer is lost. The agent plans again in other words and refunds the customer twice.
+- What it does: sits between the agent and an MCP server, recognises the same business intention, and doesn't send it again. When nobody can tell whether the first one worked, it asks a person.
+- **A public census:** I checked 150 open-source MCP repositories. In the random sample, **14 of 680 write tools (2.1%) accept an idempotency key.**
+- **Checked by a second AI model:** DeepSeek labelled 166 tools blind and agreed with 90% of 320 labels. It found a real mistake, which I corrected.
+- **Tested by breaking it:** 69 tests pass. A script breaks 67 safeguards one at a time, and a test catches each one.
+
+| DeepSeek as the agent, 10 held-out scenarios, 3 runs each | Without Chronicle | With Chronicle |
+|---|---|---|
+| Runs with a duplicate refund | 8 of 30 | **0 of 30** |
+| Runs that held back a needed refund | 0 of 30 | **6 of 30** |
+| Runs handed to a person | 8 of 30 | 15 of 30 |
+
+- **Limits:** it doesn't make effects exactly-once. The result depends on what the provider offers, an agent that splits one refund into two gets past it, and the model test is small. Both census labellers are AI models.
+- Links: [code](https://github.com/rubenjohnmendoza-dev/chronicle), [case study](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/case-studies/04-chronicle-intent-bound-effects.md), [postmortem](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/postmortem.md), [threat model](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/threat-model.md), [census data](https://github.com/rubenjohnmendoza-dev/chronicle/tree/main/census/data)
+
 ## Case studies
 
 - [Setting up Claude skills and MCP servers safely on Windows](case-studies/01-secure-claude-skill-setup.md)
 - [Gatekeeper MCP: an AI assistant that can't approve its own work](case-studies/02-gatekeeper-mcp.md), with its [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md)
 - [What an AI agent did with a human approval gate](case-studies/03-gatekeeper-agent-evals.md): evals, failures and handover notes
+- [Stopping an AI agent from doing the same thing twice](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/case-studies/04-chronicle-intent-bound-effects.md): a census, a benchmark and a real model
 
 ## Demos
 
@@ -80,6 +99,7 @@ MCP servers, agentic workflows and automation case studies.
 - [Project 1 demo script](demos/project-1-demo-script.md) and [recording guide](demos/loom-recording-guide.md): 60-second walkthroughs
 - [Project 3 demo script](demos/project-3-demo-script.md): Gatekeeper MCP
 - [Project 3 agent demo script](demos/project-3-agent-demo-script.md): the agent and the approval gate
+- [Project 5 demo script](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/demo-script.md): Chronicle v2
 
 ## Contact
 

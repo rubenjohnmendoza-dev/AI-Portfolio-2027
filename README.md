@@ -11,6 +11,7 @@ MCP servers, agentic workflows and automation case studies.
 | 3 | [Gatekeeper MCP, human approval for AI actions](https://github.com/rubenjohnmendoza-dev/gatekeeper-mcp) | Live demo with invented data, behind an access code. Local agent measured: 90% on held-out tasks, against 40% for keyword rules | [TBD]. Needs a baseline from a real team | [Server script](demos/project-3-demo-script.md), [agent script](demos/project-3-agent-demo-script.md) |
 | 4 | [Cache Timer Row, a Claude Code mod](projects/cache-timer-row/README.md) | Working locally; a real keep-warm ping is not yet measured | [TBD] | [Script](demos/project-4-demo-script.md) |
 | 5 | [Chronicle v2, no repeated side effects when an AI agent plans again](https://github.com/rubenjohnmendoza-dev/chronicle) | Working locally as an MCP proxy. Tested with a real model on invented tickets | With DeepSeek as the agent, duplicate refunds in 0 of 30 runs, against 8 of 30 without it. It held back a needed refund in 6 of 30. Time saved: [TBD] | [Script](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/demo-script.md) |
+| 6 | [Exogenous-Safe MCP Orchestration, for effects that an undo can't take back](https://github.com/rubenjohnmendoza-dev/exogenous-mcp) | Research prototype, working locally on real MCP servers with invented data | 28 of 30 held-out workflows ended without harm, against 2 for naive retry and 25 for good guards without the plan repair. Time saved: [TBD] | [Script](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/demo-script.md) |
 
 ### Project 1: Custom MCP Server for a real workflow
 
@@ -86,12 +87,30 @@ MCP servers, agentic workflows and automation case studies.
 - **Limits:** it doesn't make effects exactly-once. The result depends on what the provider offers, an agent that splits one refund into two gets past it, and the model test is small. Both census labellers are AI models.
 - Links: [code](https://github.com/rubenjohnmendoza-dev/chronicle), [case study](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/case-studies/04-chronicle-intent-bound-effects.md), [postmortem](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/postmortem.md), [threat model](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/threat-model.md), [census data](https://github.com/rubenjohnmendoza-dev/chronicle/tree/main/census/data)
 
+### Project 6: Exogenous-Safe MCP Orchestration
+
+- Problem it targets: an agent ships a parcel, a later step is refused, and it recalls the parcel. Every system looks right again, but the customer has already acted on it.
+- What it does: measures how tools really behave, looks for every way in which a plan can go wrong, repairs it, and carries it out. If no safe plan exists, it doesn't start.
+- **Checked with a model checker:** TLC found no error in four large runs of the design. The largest had 24,102,510 distinct states. It caught all 13 versions that I broke on purpose.
+- **Official MCP servers, measured:** 2,218 trials, on 23 official write tools and on mock servers. **0 of 23** accept an idempotency key, and a late repeat changed the state for **23 of 23**.
+- **Tested by breaking it:** 94 tests pass. Scripts break the code in 105 places, one at a time, and a test catches each one.
+
+| 30 held-out workflows with injected faults, 3 runs each | Naive retry | Trusting tool hints | Measured contracts | With plan repair |
+|---|---|---|---|---|
+| Workflows without harm | 2 of 30 | 17 of 30 | 25 of 30 | **28 of 30** |
+| Duplicate effects, in 90 runs | 45 | 12 | 6 | 6 |
+| Undone after a customer had reacted, in 90 runs | 0 | 6 | 9 | **0** |
+
+- **Limits:** the lead over measured contracts is small, and in 2 of those 3 workflows the harm is avoided by not starting. The same author wrote the system, the workflows and the faults. It still books twice if a lookup is out of date for too long. The checks are bounded, not proofs.
+- Links: [code](https://github.com/rubenjohnmendoza-dev/exogenous-mcp), [case study](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/case-studies/05-exogenous-safe-mcp.md), [formal model](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/formal-model.md), [probe results](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/probe-results.md), [benchmark results](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/phase-c-results.md), [postmortem](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/postmortem.md), [handover guide](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/handover-guide.md)
+
 ## Case studies
 
 - [Setting up Claude skills and MCP servers safely on Windows](case-studies/01-secure-claude-skill-setup.md)
 - [Gatekeeper MCP: an AI assistant that can't approve its own work](case-studies/02-gatekeeper-mcp.md), with its [postmortem](case-studies/02-gatekeeper-mcp-postmortem.md)
 - [What an AI agent did with a human approval gate](case-studies/03-gatekeeper-agent-evals.md): evals, failures and handover notes
 - [Stopping an AI agent from doing the same thing twice](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/case-studies/04-chronicle-intent-bound-effects.md): a census, a benchmark and a real model
+- [When undoing a step isn't enough](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/case-studies/05-exogenous-safe-mcp.md): a model checker, a probe of official MCP servers and a fault benchmark
 
 ## Demos
 
@@ -100,6 +119,7 @@ MCP servers, agentic workflows and automation case studies.
 - [Project 3 demo script](demos/project-3-demo-script.md): Gatekeeper MCP
 - [Project 3 agent demo script](demos/project-3-agent-demo-script.md): the agent and the approval gate
 - [Project 5 demo script](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/demo-script.md): Chronicle v2
+- [Project 6 demo script](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/demo-script.md): Exogenous-Safe MCP Orchestration
 
 ## Contact
 

@@ -13,6 +13,7 @@ MCP servers, agentic workflows and automation case studies.
 | 5 | [Chronicle v2, no repeated side effects when an AI agent plans again](https://github.com/rubenjohnmendoza-dev/chronicle) | Working locally as an MCP proxy. Tested with a real model on invented tickets | With DeepSeek as the agent, duplicate refunds in 0 of 30 runs, against 8 of 30 without it. It held back a needed refund in 6 of 30. Time saved: [TBD] | [Script](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/demo-script.md) |
 | 6 | [Exogenous-Safe MCP Orchestration, for effects that an undo can't take back](https://github.com/rubenjohnmendoza-dev/exogenous-mcp) | Research prototype, working locally on real MCP servers with invented data | 28 of 30 held-out workflows ended without harm, against 2 for naive retry and 25 for good guards without the plan repair. Time saved: [TBD] | [Script](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/demo-script.md) |
 | 7 | [Agent Ops Workbench, the approver sees the risk before deciding](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench) | Live demo with invented data, behind an access code. Every run is simulated | 50 of 50 scripted attempts to get around the approval were blocked. So were 2 of 30 harmless cases. No real users yet. Time saved: [TBD] | [Script](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench/blob/main/docs/demo-script.md) |
+| 8 | [Incident Room, a playable incident simulator for AI agents](https://github.com/rubenjohnmendoza-dev/incident-room) | [Live and open to everybody](https://incident-room.rubenmendoza.workers.dev), no account. All incidents are invented | It explains the failures behind Projects 3, 5 and 6. No player has tested it yet. Time saved: [TBD] | [Script](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/demo-script.md) |
 
 ### Project 1: Custom MCP Server for a real workflow
 
@@ -123,6 +124,16 @@ MCP servers, agentic workflows and automation case studies.
 - **Limits:** no real person has used it, all runs are simulated, and whoever has the access code can play every role. The scripted agent is not a language model. I wrote the product and the attacks, so this isn't an independent test.
 - Links: [live demo](https://agent-ops-workbench.rubenmendoza.workers.dev) (ask me for the access code), [code](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench), [architecture](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench/blob/main/docs/architecture.md), [threat model](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench/blob/main/docs/threat-model.md), [handover guide](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench/blob/main/docs/handover-guide.md), [postmortem](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench/blob/main/docs/postmortem.md)
 
+### Project 8: Incident Room
+
+- Problem it targets: "the agent timed out, so it tried again" sounds harmless. Whether it is depends on the tool, the lookup and who has already reacted. That is hard to explain in a document.
+- What it does: you are on call for eight incidents. You read the trace, name the root cause and choose a response. An engine plays it forward and shows who was harmed, including what nobody could see at the time.
+- **Every incident cites its source:** a counterexample, a probe result, a measured failure or a documented limit from Projects 3, 5 and 6, linked to the exact line. One incident is a case where my own system failed. For another, the game says that no model of mine covers it.
+- **No result is written by hand:** scenarios can't state an outcome, and there is no language model in the game. The engine gives the same results as the formal model for the cases that it repeats, such as 0 of 6 safe step orders.
+- **Tested by breaking it:** 104 tests pass, 25 of them in a real browser. They go through all 2,240 possible plays. A script puts in 74 faults one at a time, and a test catches each one.
+- **Limits:** it is a simulation, not real incident data. I wrote the scenarios and the recommended answers, and nobody outside has reviewed them. I don't know yet if players learn from it.
+- Links: [play it](https://incident-room.rubenmendoza.workers.dev), [code](https://github.com/rubenjohnmendoza-dev/incident-room), [product design](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/product-design.md), [threat model](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/threat-model.md), [handover guide](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/handover-guide.md), [postmortem](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/postmortem.md)
+
 ## Case studies
 
 - [Setting up Claude skills and MCP servers safely on Windows](case-studies/01-secure-claude-skill-setup.md)
@@ -140,6 +151,7 @@ MCP servers, agentic workflows and automation case studies.
 - [Project 5 demo script](https://github.com/rubenjohnmendoza-dev/chronicle/blob/main/docs/demo-script.md): Chronicle v2
 - [Project 6 demo script](https://github.com/rubenjohnmendoza-dev/exogenous-mcp/blob/main/docs/demo-script.md): Exogenous-Safe MCP Orchestration
 - [Project 7 demo script](https://github.com/rubenjohnmendoza-dev/agent-ops-workbench/blob/main/docs/demo-script.md): Agent Ops Workbench
+- [Project 8 demo script](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/demo-script.md): Incident Room
 
 ## Contact
 

@@ -134,6 +134,11 @@ MCP servers, agentic workflows and automation case studies.
 - **Limits:** it is a simulation, not real incident data. I wrote the scenarios and the recommended answers, and nobody outside has reviewed them. I don't know yet if players learn from it.
 - Links: [play it](https://incident-room.rubenmendoza.workers.dev), [code](https://github.com/rubenjohnmendoza-dev/incident-room), [product design](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/product-design.md), [threat model](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/threat-model.md), [handover guide](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/handover-guide.md), [postmortem](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/postmortem.md)
 
+## Writing
+
+- [0 of 23 official MCP write tools accept an idempotency key: a probe, a model checker, and what I got wrong](https://rubenjohnmendoza-dev.github.io/essays/01-probing-mcp-write-tools/): an essay on Project 6. A [fact check](https://rubenjohnmendoza-dev.github.io/essays/01-probing-mcp-write-tools/fact-check.html) lists the source of every number.
+- [Issue #6065 for the official MCP servers](https://github.com/modelcontextprotocol/servers/issues/6065): `git_commit` can lose or undo a commit that another Git process makes at the same moment. Open, filed on 31 December 2026.
+
 ## Case studies
 
 - [Setting up Claude skills and MCP servers safely on Windows](case-studies/01-secure-claude-skill-setup.md)

@@ -134,6 +134,16 @@ MCP servers, agentic workflows and automation case studies.
 - **Limits:** it is a simulation, not real incident data. I wrote the scenarios and the recommended answers, and nobody outside has reviewed them. I don't know yet if players learn from it.
 - Links: [play it](https://incident-room.rubenmendoza.workers.dev), [code](https://github.com/rubenjohnmendoza-dev/incident-room), [product design](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/product-design.md), [threat model](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/threat-model.md), [handover guide](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/handover-guide.md), [postmortem](https://github.com/rubenjohnmendoza-dev/incident-room/blob/main/docs/postmortem.md)
 
+## Client Engagement Package
+
+A package for a fictional client, Northwind Freight, built around Projects 3 and 7: discovery, solution, business case, rollout, runbook and an evaluation report.
+
+- **Read it:** [web page](https://rubenjohnmendoza-dev.github.io/fde-engagement/) with the solution brief, the business case and a calculator, or [all six documents](https://github.com/rubenjohnmendoza-dev/fde-engagement)
+- **Measured numbers** link to a public repository at a fixed commit. 50 of 50 scripted attempts to get around the approval were blocked, and so were 2 of 30 harmless cases.
+- **The business case is a model, not a customer result.** Net value is −$139 a month in the conservative scenario, $915 in the expected one and $3,395 at high volume. The cost of connecting real systems is left out, because it hasn't been estimated.
+- **It says what isn't built.** The Workbench doesn't call Gatekeeper. It has Gatekeeper's controls inside, and the split into two services is marked "not built".
+- **Limits:** no real client, no interviews and no real users. Time saved: [TBD]
+
 ## Writing
 
 - [0 of 23 official MCP write tools accept an idempotency key: a probe, a model checker, and what I got wrong](https://rubenjohnmendoza-dev.github.io/essays/01-probing-mcp-write-tools/): an essay on Project 6. A [fact check](https://rubenjohnmendoza-dev.github.io/essays/01-probing-mcp-write-tools/fact-check.html) lists the source of every number.
